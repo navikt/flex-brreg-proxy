@@ -25,29 +25,50 @@ class GlobalExceptionHandler {
         when (ex) {
             is AbstractApiError -> {
                 when (ex.loglevel) {
-                    LogLevel.WARN -> log.warn(ex.message, ex)
-                    LogLevel.ERROR -> log.error(ex.message, ex)
+                    LogLevel.WARN -> {
+                        log.warn(ex.message, ex)
+                    }
+
+                    LogLevel.ERROR -> {
+                        log.error(ex.message, ex)
+                    }
+
                     LogLevel.OFF -> {
                     }
                 }
 
                 ResponseEntity(ApiError(ex.reason), ex.httpStatus)
             }
+
             is BrregClientException -> {
                 val httpStatus = HttpStatus.valueOf(ex.httpStatus)
                 val melding = ex.httpMessage ?: ""
                 skapResponseEntity(httpStatus)
                 ResponseEntity(ApiError("${httpStatus.reasonPhrase}. Pga feil fra Brreg: <$melding>"), httpStatus)
             }
+
             is BrregServerException -> {
                 val brregStatusTekst = ex.brregStatus?.melding ?: ""
                 val httpStatus = HttpStatus.BAD_GATEWAY
                 ResponseEntity(ApiError("${httpStatus.reasonPhrase}. Pga feil fra Brreg: <$brregStatusTekst>"), httpStatus)
             }
-            is BrregDeserializationException -> skapResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR)
-            is JwtTokenInvalidClaimException -> skapResponseEntity(HttpStatus.UNAUTHORIZED)
-            is JwtTokenUnauthorizedException -> skapResponseEntity(HttpStatus.UNAUTHORIZED)
-            is HttpMediaTypeNotAcceptableException -> skapResponseEntity(HttpStatus.NOT_ACCEPTABLE)
+
+            is BrregDeserializationException -> {
+                skapResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR)
+            }
+
+            is JwtTokenInvalidClaimException -> {
+                skapResponseEntity(HttpStatus.UNAUTHORIZED)
+            }
+
+            is JwtTokenUnauthorizedException -> {
+                skapResponseEntity(HttpStatus.UNAUTHORIZED)
+            }
+
+            is HttpMediaTypeNotAcceptableException -> {
+                skapResponseEntity(HttpStatus.NOT_ACCEPTABLE)
+            }
+
             else -> {
                 log.error("Internal server error - ${ex.message} - ${request.method}: ${request.requestURI}", ex)
                 skapResponseEntity(HttpStatus.INTERNAL_SERVER_ERROR)

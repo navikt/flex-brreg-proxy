@@ -115,6 +115,7 @@ class BrregSoapClient(
                     )
                     return emptyList()
                 }
+
                 else -> {
                     log.error("Feil fra Brreg API ved henting av roller. Status: ${status.anonymisertMelding()}")
                     throw BrregClientException(
