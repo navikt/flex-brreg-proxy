@@ -35,9 +35,10 @@ class BrregSoapClientRetryTest {
                     .build()
             }
 
-        runCatching {
-            brregSoapClient.hentRoller("fnr")
-        }
+        val _ =
+            runCatching {
+                brregSoapClient.hentRoller("fnr")
+            }
         antallKall shouldBe 3
     }
 
@@ -54,9 +55,10 @@ class BrregSoapClientRetryTest {
                     .build()
             }
 
-        runCatching {
-            brregSoapClient.hentStatus()
-        }
+        val _ =
+            runCatching {
+                brregSoapClient.hentStatus()
+            }
         antallKall shouldBe 3
     }
 
@@ -91,7 +93,7 @@ class BrregSoapClientRetryTest {
                     .build()
             }
 
-        runCatching { brregSoapClient.hentRoller("00000000000") }
+        val _ = runCatching { brregSoapClient.hentRoller("00000000000") }
 
         antallKall shouldBe 1
     }

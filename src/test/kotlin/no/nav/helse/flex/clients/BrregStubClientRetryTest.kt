@@ -31,9 +31,10 @@ class BrregStubClientRetryTest {
                     .build()
             }
 
-        runCatching {
-            brregStubClient.hentRoller("fnr")
-        }
+        val _ =
+            runCatching {
+                brregStubClient.hentRoller("fnr")
+            }
         antallKall shouldBe 3
     }
 
@@ -50,9 +51,10 @@ class BrregStubClientRetryTest {
                     .build()
             }
 
-        runCatching {
-            brregStubClient.hentStatus()
-        }
+        val _ =
+            runCatching {
+                brregStubClient.hentStatus()
+            }
         antallKall shouldBe 3
     }
 }
