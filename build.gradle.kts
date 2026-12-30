@@ -24,7 +24,7 @@ repositories {
 val logstashLogbackEncoderVersion = "9.0"
 val kotestVersion = "6.3.0"
 val commonsTextVersion = "1.15.0"
-val tokenSupportVersion = "6.0.12"
+val tokenSupportVersion = "7.1.10"
 val apacheCxfVersion = "4.2.5"
 val mockWebServerVersion = "5.5.1"
 
